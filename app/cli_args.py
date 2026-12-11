@@ -40,4 +40,9 @@ def parser():
     serve.add_argument("--host", default="127.0.0.1")
     serve.add_argument("--port", default=8000, type=int)
     serve.add_argument("--seed", action="store_true")
+    handover = commands.add_parser("handover",
+                                   help="夜班查位回单交班修正、签班演练与并发班报 SLO")
+    handover.add_argument("--policy", choices=("immediate", "wait", "both"), default="both")
+    handover.add_argument("--no-benchmark", action="store_true")
+    handover.add_argument("--benchmark-duration", type=float, default=0.2)
     return root

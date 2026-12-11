@@ -64,6 +64,14 @@ def command_handler(args, service, actor):
 def main(argv=None):
     args = parser().parse_args(argv)
     logging.basicConfig(level=logging.WARNING)
+    if args.command == "handover":
+        # 交班演练是自包含的内存台账，不需要打开 Catalog SQLite。
+        from app.domain.handover import main as handover_main
+        handover_argv = ["--policy", args.policy]
+        if args.no_benchmark:
+            handover_argv.append("--no-benchmark")
+        handover_argv.extend(["--benchmark-duration", str(args.benchmark_duration)])
+        return handover_main(handover_argv)
     try:
         actor = cli_actor(args.actor, args.role)
         service = CatalogService(args.db)
