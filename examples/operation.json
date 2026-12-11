@@ -1,0 +1,11 @@
+{
+  "command": "confirm_outage",
+  "payload": {
+    "id": "OUT-199",
+    "bay": "BAY-17",
+    "start": 420,
+    "end": 600,
+    "reason": "Walk-through bench outage"
+  },
+  "expected_generation": 1
+}

@@ -1,0 +1,8 @@
+{
+  "text": "screen",
+  "route": "docks",
+  "width_cm": 310,
+  "minutes": 30,
+  "from": true,
+  "before": 590
+}
